@@ -1,0 +1,97 @@
+:root{
+  --bg:#071026;
+  --panel:#0b1220;
+  --muted:#95a0b8;
+  --accent:#38bdf8;
+  --accent-2:#7c3aed;
+  --glass:rgba(255,255,255,0.04);
+  --radius:14px;
+  --container:1200px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,var(--bg),#020617 60%);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+.container{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+.site-header{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);backdrop-filter:blur(6px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#04102a;font-weight:700;text-decoration:none}
+
+.nav{display:flex;gap:18px}
+.nav a{color:var(--accent);text-decoration:none;padding:8px 12px;border-radius:8px;transition:all .18s}
+.nav a:hover{background:rgba(56,189,248,0.06);transform:translateY(-2px)}
+.nav-inline{gap:24px}
+
+.nav-toggle{display:none;background:none;border:0;color:var(--accent);font-size:20px}
+
+.hero{min-height:78vh;display:flex;align-items:center}
+.hero-inner{display:flex;gap:40px;align-items:center;padding:48px 0}
+.hero-copy{flex:1}
+.hero-media{flex:1;display:flex;justify-content:center}
+.name{font-size:48px;margin:0 0 12px;letter-spacing:-1px}
+.tagline{color:var(--muted);margin:0 0 20px}
+
+.glass-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:12px;padding:18px;width:320px;box-shadow:0 6px 30px rgba(3,6,23,0.7);border:1px solid rgba(255,255,255,0.04)}
+.muted{color:var(--muted);font-size:13px;margin:0 0 8px}
+.media-audio,.media-video{width:100%;border-radius:8px;margin-top:10px}
+
+.hero-cta{display:flex;gap:12px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:0;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04102a;font-weight:600}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--accent)}
+
+.media-section{padding:40px 20px}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.media-item{background:var(--panel);padding:18px;border-radius:12px;border:1px solid var(--glass)}
+
+.about-hero,.contact-hero{padding:40px 20px}
+.lead{color:var(--muted);max-width:780px}
+
+.grid.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--panel);padding:16px;border-radius:12px;border:1px solid var(--glass)}
+
+.skill-grid{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.skill{background:linear-gradient(90deg,rgba(56,189,248,0.08),rgba(124,58,237,0.06));padding:8px 12px;border-radius:999px;color:var(--accent);font-weight:600}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px}
+.contact-info{background:var(--panel);padding:18px;border-radius:12px;border:1px solid var(--glass)}
+.contact-form{background:transparent;display:flex;flex-direction:column;gap:8px}
+.contact-form input,.contact-form textarea{background:#071026;border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:8px;color:inherit}
+.contact-form label{font-size:13px;color:var(--muted)}
+.form-actions{margin-top:8px}
+.form-message{color:var(--accent);min-height:22px}
+
+.site-footer{padding:20px 0;margin-top:40px;border-top:1px solid rgba(255,255,255,0.02)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center}
+
+/* Responsive */
+@media(max-width:900px){
+  .hero-inner{flex-direction:column-reverse}
+  .hero-media{width:100%}
+  .grid.two{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:640px){
+  .name{font-size:34px}
+  .nav{display:none}
+  .nav-toggle{display:inline-block}
+  .container{padding:0 16px}
+}
+
+/* Small interactive touches */
+.btn:active{transform:translateY(1px)}
+.glass-card{transition:transform .35s ease,box-shadow .25s}
+.glass-card:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(7,16,38,0.6)}
+
+.media-video{max-height:200px}
